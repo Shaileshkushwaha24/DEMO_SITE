@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ULTIMA — The Most Effective Ads in Bali</title>
+
+<!-- Space Grotesk for headings, Inter for everything else -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- two soft blurred blobs, fixed to the viewport corners, just to keep the black
+     background from feeling flat. purely decorative, safe to delete -->
+<div class="glow glow--top"></div>
+<div class="glow glow--bottom"></div>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a href="#top" class="logo">ULTIMA<span class="logo-dot"></span></a>
+
+    <!-- Process / FAQ don't have real sections yet, left as anchors for now -->
+    <nav class="nav-links">
+      <a href="#top">Main</a>
+      <a href="#advantages">Services</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contacts</a>
+    </nav>
+
+    <a href="#contact" class="btn btn--pill btn--light">Get in touch</a>
+
+    <!-- hamburger, only shows up under 900px, see script.js for the toggle -->
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero container">
+
+    <!-- left panel: headline + the two little stat cards underneath -->
+    <div class="hero-copy card">
+      <h1>The most effective<br>ads in Bali</h1>
+      <p class="hero-sub">Connect with tourists who can't be reached through conventional targeted ads, maximizing your exposure to new audiences.</p>
+      <a href="#contact" class="btn btn--accent">Get in touch</a>
+
+      <div class="hero-stats">
+        <!-- locations card -->
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-num">5</span>
+            <span class="stat-label">Prime<br>Locations</span>
+          </div>
+          <!-- swap this button for a real thumbnail/gallery link later -->
+          <button class="stat-thumb" aria-label="See all locations">
+            <span class="stat-thumb-tag">see all <svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </div>
+
+        <!-- reach rate card, bar width is hardcoded to 80% inline for now.
+             if this needs to be dynamic later, just set --pct on .stat-bar span -->
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-num">80%</span>
+            <span class="stat-label">Reach<br>Rate</span>
+          </div>
+          <div class="stat-bar"><span style="width:80%"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- right panel: hand-drawn SVG scene instead of a stock photo.
+         road + palms + heliconia flowers + the glowing standee in the middle.
+         everything here is vector so it stays crisp at any size -->
+    <div class="hero-visual card" aria-hidden="false">
+      <svg class="scene-svg" viewBox="0 0 800 620" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#cfd9d6"/>
+            <stop offset="100%" stop-color="#aab5ae"/>
+          </linearGradient>
+          <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4a4a48"/>
+            <stop offset="100%" stop-color="#333331"/>
+          </linearGradient>
+          <linearGradient id="palmDark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1c3a2a"/>
+            <stop offset="100%" stop-color="#0e2016"/>
+          </linearGradient>
+          <linearGradient id="heliconia" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e8571f"/>
+            <stop offset="100%" stop-color="#a8320f"/>
+          </linearGradient>
+          <linearGradient id="standeeScreen" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#232323"/>
+            <stop offset="100%" stop-color="#050505"/>
+          </linearGradient>
+          <!-- warm halo behind the standee so it reads as "lit up" against the greenery -->
+          <radialGradient id="standeeGlow" cx="50%" cy="45%" r="60%">
+            <stop offset="0%" stop-color="#e35a2b" stop-opacity=".35"/>
+            <stop offset="100%" stop-color="#e35a2b" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- sky + faint haze near the horizon -->
+        <rect x="0" y="0" width="800" height="620" fill="url(#sky)"/>
+        <rect x="0" y="0" width="800" height="230" fill="#cdd7d2" opacity=".55"/>
+
+        <!-- treeline silhouette in the far background -->
+        <path d="M0 260 Q120 200 260 240 T520 230 Q650 210 800 250 L800 320 L0 320 Z" fill="#3a5443" opacity=".8"/>
+
+        <!-- the road, angled off to the right like it's curving away -->
+        <path d="M430 260 L800 300 L800 620 L360 620 Z" fill="url(#road)"/>
+        <path d="M430 260 L800 300 L800 316 L432 275 Z" fill="#5b5b58" opacity=".6"/>
+        <path d="M470 300 L520 470" stroke="#e3c23b" stroke-width="6" stroke-dasharray="26 22" opacity=".85"/>
+        <!-- shoulder / dirt strip next to the road -->
+        <path d="M360 620 L430 300 L470 300 L410 620 Z" fill="#7c7c78" opacity=".4"/>
+
+        <!-- sidewalk the standee sits on -->
+        <path d="M150 500 L800 460 L800 620 L150 620 Z" fill="#8f8d86"/>
+        <path d="M150 500 L800 460 L800 480 L150 522 Z" fill="#c9c7bd" opacity=".7"/>
+
+        <!-- tiny car way off in the distance, just to sell the depth -->
+        <g opacity=".85">
+          <rect x="690" y="330" width="46" height="18" rx="4" fill="#1c1c1c"/>
+          <rect x="700" y="322" width="26" height="12" rx="3" fill="#1c1c1c"/>
+        </g>
+
+        <!-- background foliage mass on the right -->
+        <path d="M780 250 Q820 300 800 400 Q790 460 780 500 L740 500 Q750 400 745 320 Q742 270 760 240 Z" fill="#2c4a34"/>
+
+        <!-- left palm cluster, drawn as a bunch of overlapping frond blobs
+             rather than actual leaf shapes — reads fine at this scale -->
+        <g fill="url(#palmDark)">
+          <path d="M-20 40 C 80 10, 180 60, 230 160 C 190 120, 120 100, 40 130 C 10 100, -10 70, -20 40 Z"/>
+          <path d="M-30 90 C 60 70, 150 110, 210 210 C 160 170, 90 160, 10 180 C -10 150, -25 120, -30 90 Z"/>
+          <path d="M10 0 C 90 -10, 160 30, 190 90 C 150 60, 90 50, 30 70 C 15 45, 5 20, 10 0 Z"/>
+          <path d="M40 150 C 130 150, 190 190, 210 250 C 170 220, 110 210, 60 220 C 45 200, 40 175, 40 150 Z"/>
+        </g>
+        <rect x="150" y="140" width="14" height="180" fill="#16281d"/>
+
+        <!-- second, smaller palm up top-right, half in frame -->
+        <g fill="url(#palmDark)" opacity=".9">
+          <path d="M620 60 C 690 40, 760 70, 790 130 C 750 105, 700 95, 650 105 C 635 90, 625 75, 620 60 Z"/>
+          <path d="M630 20 C 690 10, 740 35, 760 75 C 725 55, 685 48, 645 58 C 636 46, 631 33, 630 20 Z"/>
+        </g>
+
+        <!-- foreground bush + the orange/red heliconia flowers bottom-left,
+             this is the bit that echoes the tropical planting in the reference photo -->
+        <g>
+          <path d="M0 620 L0 430 Q60 380 130 400 Q190 415 220 470 Q250 520 220 570 Q180 610 120 620 Z" fill="#274a2c"/>
+          <path d="M10 500 C 60 470, 110 480, 130 520 C 100 515, 70 520, 45 540 Z" fill="#3a6636"/>
+          <path d="M0 560 C 50 540, 100 550, 120 580 C 85 578, 50 585, 15 600 Z" fill="#3a6636"/>
+          <path d="M55 430 C 95 415, 130 430, 140 460 C 115 452, 90 456, 68 470 C 58 458, 54 444, 55 430 Z" fill="url(#heliconia)"/>
+          <path d="M40 470 C 82 452, 118 468, 128 498 C 102 490, 76 494, 52 508 C 44 496, 40 483, 40 470 Z" fill="url(#heliconia)"/>
+          <path d="M65 505 C 104 490, 138 505, 146 532 C 122 525, 98 528, 76 540 C 68 529, 65 517, 65 505 Z" fill="#f0812f"/>
+        </g>
+
+        <!-- soft contact shadow under the standee -->
+        <ellipse cx="400" cy="590" rx="140" ry="20" fill="#000" opacity=".35"/>
+
+        <!-- the standee itself: frame, screen, logo, base -->
+        <g>
+          <circle cx="400" cy="420" r="140" fill="url(#standeeGlow)"/>
+          <rect x="340" y="230" width="120" height="230" rx="6" fill="#111" stroke="#2b2b2b" stroke-width="3"/>
+          <rect x="352" y="242" width="96" height="184" rx="2" fill="url(#standeeScreen)"/>
+          <text x="400" y="342" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="17" fill="#ffffff" letter-spacing="0.5">ULTIMA</text>
+          <!-- the little orange dot after the wordmark, matches the logo in the header -->
+          <circle cx="437" cy="330" r="3" fill="#e35a2b"/>
+          <rect x="325" y="460" width="150" height="16" rx="3" fill="#0c0c0c"/>
+          <rect x="345" y="476" width="110" height="14" rx="2" fill="#d9d7cd"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about container" id="about">
+    <div class="about-head">
+      <span class="eyebrow">About</span>
+      <h2>Revolutionizing<br>Bali's outdoor<br>advertising</h2>
+    </div>
+    <div class="about-body">
+      <!-- copy is placeholder-ish, replace with real company blurb once client signs off -->
+      <p>Welcome to Ultima, a groundbreaking project already making waves in Ubud, Canggu, and Pererenan. Our innovative approach lets you capture attention with dynamic video content instead of static, ignorable billboards.</p>
+      <p>Stay tuned as we expand to Uluwatu, Kuta, and Seminyak — bringing cutting-edge outdoor advertising to more of the island.</p>
+      <a href="#contact" class="btn btn--accent">Get in touch</a>
+    </div>
+  </section>
+
+  <!-- ============ LOGOS ============ -->
+  <!-- text-only placeholders for now — drop real partner logo files in and swap
+       these <li> for <img> tags whenever they're supplied -->
+  <section class="logos container">
+    <p class="logos-label">Trusted by our customers &amp; partners</p>
+    <ul class="logos-row">
+      <li>COOTY</li>
+      <li>NOKTI</li>
+      <li>OBSIDIAN</li>
+      <li>MUUN</li>
+      <li>PRANA</li>
+      <li>DISCOVER BALI</li>
+    </ul>
+  </section>
+
+  <!-- ============ ADVANTAGES ============ -->
+  <!-- 2x2-ish grid but "Reach the tourists" spans both rows on the right,
+       see .adv-card--tall in the css for the grid-row span -->
+  <section class="advantages container" id="advantages">
+    <span class="eyebrow">Our advantages</span>
+
+    <div class="advantages-grid">
+      <article class="adv-card adv-card--lg">
+        <h3>Avoid ads<br>blindness</h3>
+        <p>Traditional billboards are easily ignored by potential customers. Stand out with eye-catching, dynamic visuals that ensure your ad gets noticed.</p>
+      </article>
+
+      <article class="adv-card adv-card--tall">
+        <h3>Reach the<br>tourists</h3>
+        <p>Connect with tourists who can't be reached through conventional targeted ads, maximizing your exposure to new audiences.</p>
+        <a href="#locations" class="adv-link">Explore all locations
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <article class="adv-card">
+        <h3>Affordable<br>pricing</h3>
+        <p>Get the best rates for businesses of any size, ensuring you maximize your ad spend without overspending.</p>
+      </article>
+
+      <article class="adv-card">
+        <h3>Prime<br>locations</h3>
+        <p>Gain access to top Bali spots at unbeatable rates, ensuring maximum impact for your ad.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT / CTA ============ -->
+  <!-- form doesn't hit a backend yet, script.js just intercepts submit and shows
+       a thank-you message — hook this up to a real endpoint before going live -->
+  <section class="cta container" id="contact">
+    <div class="cta-card">
+      <h2>Ready to be seen<br>across Bali?</h2>
+      <p>Tell us about your business and we'll match you with the right locations.</p>
+      <form class="cta-form" id="contact-form">
+        <input type="text" placeholder="Your name" required>
+        <input type="email" placeholder="Email address" required>
+        <button type="submit" class="btn btn--accent">Get in touch</button>
+      </form>
+      <p class="cta-note" id="form-note" role="status"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer container">
+  <a href="#top" class="logo">ULTIMA<span class="logo-dot"></span></a>
+  <p>&copy; 2026 Ultima Outdoor. Ubud &middot; Canggu &middot; Pererenan.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

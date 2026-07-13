@@ -1,0 +1,386 @@
+/* =========================================================
+   ULTIMA — styles.css
+   dark theme, orange/red accent gradient everywhere it matters.
+   organized top to bottom in the order sections appear on the page.
+   ========================================================= */
+
+/* ---------- Tokens ---------- */
+/* keeping all the colors/sizes here so i'm not hunting through the file
+   every time the client wants the accent color tweaked */
+:root{
+  --bg: #0a0a0a;
+  --panel: #161616;      /* card background, one step lighter than bg */
+  --panel-2: #1c1c1b;    /* slightly lighter still, for cards-on-cards */
+  --line: rgba(255,255,255,.08); /* hairline borders, keep it subtle */
+  --text: #f4f3ef;
+  --text-muted: #a6a49d;
+  --accent: #e35a2b;
+  --accent-2: #b8291a;
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --container: 1180px;
+  --ff-display: 'Space Grotesk', sans-serif; /* headings */
+  --ff-body: 'Inter', sans-serif;            /* everything else */
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--ff-body);
+  line-height:1.5;
+  overflow-x:hidden; /* the glow blobs bleed past the edges, this keeps scrollbars sane */
+  position:relative;
+}
+
+/* respect people who've turned off animations at the OS level */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+}
+
+.container{
+  max-width:var(--container);
+  margin:0 auto;
+  padding:0 24px;
+  position:relative;
+}
+
+a{color:inherit; text-decoration:none;}
+ul{list-style:none; margin:0; padding:0;}
+
+/* all headings share the same treatment — uppercase, tight tracking */
+h1,h2,h3{
+  font-family:var(--ff-display);
+  font-weight:700;
+  letter-spacing:-0.02em;
+  line-height:1.05;
+  margin:0 0 16px;
+  text-transform:uppercase;
+}
+
+/* two big blurred circles fixed to the corners of the viewport.
+   this is basically the "signature" visual trick tying the whole page
+   together — echoes the warm light coming off the standee in the hero.
+   z-index:0 so it always sits behind the actual content */
+.glow{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(120px);
+  pointer-events:none;
+  z-index:0;
+  opacity:.55;
+}
+.glow--top{
+  top:-180px; right:-160px;
+  width:520px; height:520px;
+  background:radial-gradient(circle, var(--accent), transparent 70%);
+  opacity:.18; /* dialed down, don't want it competing with the nav */
+}
+.glow--bottom{
+  bottom:-260px; left:-220px;
+  width:820px; height:820px;
+  background:radial-gradient(circle, var(--accent-2), transparent 65%);
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:14px 26px;
+  border-radius:999px;
+  font-family:var(--ff-body);
+  font-weight:600;
+  font-size:.94rem;
+  border:none;
+  cursor:pointer;
+  transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+/* main CTA style, used on every "Get in touch" button */
+.btn--accent{
+  background:linear-gradient(100deg, var(--accent), var(--accent-2));
+  color:#fff;
+  box-shadow:0 8px 24px -8px rgba(227,90,43,.6);
+}
+.btn--accent:hover{ transform:translateY(-2px); box-shadow:0 12px 28px -8px rgba(227,90,43,.75); }
+/* light pill button, only used in the header */
+.btn--light{ background:#f4f3ef; color:#111; padding:11px 22px; }
+.btn--light:hover{ background:#fff; transform:translateY(-1px); }
+.btn--pill{ font-size:.88rem; }
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky; top:0; z-index:50;
+  padding:20px 0;
+  /* fade to transparent so content scrolling underneath doesn't look clipped */
+  background:linear-gradient(to bottom, rgba(10,10,10,.9), rgba(10,10,10,0));
+  backdrop-filter: blur(6px);
+}
+.header-row{ display:flex; align-items:center; gap:32px; }
+.logo{
+  font-family:var(--ff-display);
+  font-weight:700;
+  font-size:1.15rem;
+  letter-spacing:.02em;
+  display:inline-flex;
+  align-items:flex-start; /* lines the dot up with the cap height, not the baseline */
+}
+.logo-dot{
+  width:6px; height:6px; border-radius:50%;
+  background:var(--accent);
+  margin-left:3px; margin-top:2px;
+}
+.nav-links{ display:flex; gap:28px; margin-right:auto; }
+.nav-links a{ font-size:.92rem; color:var(--text-muted); transition:color .2s; }
+.nav-links a:hover{ color:var(--text); }
+/* hidden on desktop, only shows via the media query further down */
+.nav-toggle{ display:none; background:none; border:none; cursor:pointer; padding:6px; }
+.nav-toggle span{ display:block; width:22px; height:2px; background:var(--text); margin:4px 0; }
+
+/* ---------- Card base ---------- */
+/* shared look for the two big hero panels, reused via .card class */
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  display:grid;
+  grid-template-columns:1.1fr 1fr; /* copy side slightly wider than the visual */
+  gap:20px;
+  padding-top:28px;
+  position:relative; z-index:1; /* above the glow blobs */
+}
+.hero-copy{
+  padding:44px 40px 32px;
+  display:flex;
+  flex-direction:column;
+}
+.hero-copy h1{ font-size:clamp(1.9rem, 3.4vw, 2.6rem); }
+.hero-sub{
+  color:var(--text-muted);
+  max-width:38ch; /* stops the line length getting silly on wide screens */
+  margin:0 0 26px;
+  font-size:.98rem;
+}
+.hero-copy > .btn{ align-self:flex-start; margin-bottom:34px; }
+
+.hero-stats{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:auto; }
+.stat-card{
+  background:var(--panel-2);
+  border:1px solid var(--line);
+  border-radius:var(--radius-md);
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.stat-top{ display:flex; align-items:baseline; gap:8px; }
+.stat-num{ font-family:var(--ff-display); font-weight:700; font-size:1.9rem; }
+.stat-label{ font-size:.72rem; color:var(--text-muted); line-height:1.2; text-transform:uppercase; }
+/* "see all" thumbnail button — currently just a gradient placeholder,
+   swap the background for an actual location photo whenever we have one */
+.stat-thumb{
+  border:none; cursor:pointer; border-radius:10px;
+  height:52px;
+  background:linear-gradient(120deg,#3a2a20,#221a15);
+  position:relative;
+  display:flex; align-items:flex-end; justify-content:flex-end; padding:8px;
+}
+.stat-thumb-tag{
+  display:inline-flex; align-items:center; gap:4px;
+  background:rgba(0,0,0,.55);
+  color:#fff;
+  font-size:.68rem;
+  padding:4px 8px;
+  border-radius:999px;
+}
+/* reach-rate progress bar. width is set inline in the HTML (style="width:80%")
+   rather than here, since it's actual data and not styling */
+.stat-bar{
+  height:52px;
+  border-radius:10px;
+  background:rgba(255,255,255,.06);
+  display:flex; align-items:center; padding:0 6px;
+}
+.stat-bar span{
+  display:block; height:26px; border-radius:999px;
+  background:linear-gradient(90deg, var(--accent-2), var(--accent));
+}
+
+/* Hero visual — just needs to fill the card and clip the svg cleanly */
+.hero-visual{
+  overflow:hidden;
+  min-height:420px;
+  position:relative;
+  padding:0;
+}
+.scene-svg{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:420px;
+}
+
+/* ---------- About ---------- */
+.about{
+  padding:110px 24px 60px; /* big top gap so it breathes after the busy hero */
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  position:relative; z-index:1;
+}
+/* pill-shaped label used above section headings — "About", "Our advantages" etc */
+.eyebrow{
+  display:inline-block;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:6px 14px;
+  font-size:.72rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--text-muted);
+  margin-bottom:20px;
+}
+.about-head h2{ font-size:clamp(1.6rem, 2.6vw, 2.1rem); }
+.about-body p{ color:var(--text-muted); margin:0 0 18px; max-width:46ch; }
+
+/* ---------- Logos ---------- */
+.logos{ padding:40px 24px 90px; text-align:center; position:relative; z-index:1;}
+.logos-label{ color:var(--text-muted); font-size:.85rem; margin-bottom:32px; }
+.logos-row{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:14px;
+}
+/* text placeholders for partner logos, styled to look like little badge chips.
+   once we get actual logo files just swap the <li> text for an <img> and this
+   still mostly works, might need to tweak the padding */
+.logos-row li{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px 26px;
+  font-family:var(--ff-display);
+  font-weight:600;
+  font-size:.85rem;
+  letter-spacing:.04em;
+  color:var(--text-muted);
+}
+
+/* ---------- Advantages ---------- */
+.advantages{ padding:20px 24px 100px; position:relative; z-index:1; }
+.advantages > .eyebrow{ margin-bottom:26px; }
+/* the asymmetric grid: 2 columns, 2 rows, but the "tall" card spans both rows.
+   this is what makes "Reach the tourists" look like one big feature card
+   instead of just another box in the grid */
+.advantages-grid{
+  display:grid;
+  grid-template-columns:1.15fr 1fr;
+  grid-template-rows:auto auto;
+  gap:16px;
+}
+.adv-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:36px;
+  display:flex; flex-direction:column; justify-content:flex-end; /* text sits at the bottom */
+  min-height:200px;
+  transition:border-color .2s, transform .2s;
+}
+.adv-card:hover{ border-color:rgba(227,90,43,.5); transform:translateY(-3px); }
+.adv-card h3{ font-size:1.5rem; margin-bottom:12px; }
+.adv-card p{ color:var(--text-muted); font-size:.92rem; max-width:50ch; margin:0; }
+.adv-card--lg{ grid-column:1; grid-row:1; }
+/* the featured card — spans both rows on the right, gets its own warmer gradient
+   so it stands out a bit from the plain gray cards around it */
+.adv-card--tall{
+  grid-column:2; grid-row:1 / span 2;
+  min-height:100%;
+  background:linear-gradient(155deg, var(--panel), #241610 120%);
+}
+.adv-link{
+  margin-top:20px;
+  display:inline-flex; align-items:center; gap:8px;
+  font-weight:600; font-size:.9rem; color:var(--text);
+  border-top:1px solid var(--line); padding-top:16px;
+}
+.adv-link svg{ transition:transform .2s; }
+.adv-card--tall:hover .adv-link svg{ transform:translate(2px,-2px); } /* nudge the arrow on hover */
+
+/* ---------- CTA / Contact ---------- */
+.cta{ padding:0 24px 110px; position:relative; z-index:1; }
+.cta-card{
+  background:linear-gradient(140deg, var(--panel-2), #201107);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:56px;
+  text-align:center;
+}
+.cta-card h2{ font-size:clamp(1.7rem,3vw,2.3rem); }
+.cta-card > p{ color:var(--text-muted); max-width:44ch; margin:0 auto 32px; }
+.cta-form{
+  display:flex; gap:12px; justify-content:center; flex-wrap:wrap; max-width:560px; margin:0 auto;
+}
+.cta-form input{
+  flex:1 1 200px;
+  padding:14px 18px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:#111;
+  color:var(--text);
+  font-family:var(--ff-body);
+  font-size:.94rem;
+}
+.cta-form input:focus{ outline:2px solid var(--accent); outline-offset:2px; } /* keep focus visible, don't remove this */
+.cta-note{ min-height:1.2em; color:var(--accent); font-size:.85rem; margin-top:14px; }
+
+/* ---------- Footer ---------- */
+.site-footer{
+  padding:36px 24px 48px;
+  display:flex; justify-content:space-between; align-items:center;
+  border-top:1px solid var(--line);
+  color:var(--text-muted); font-size:.85rem;
+  position:relative; z-index:1;
+}
+
+/* ---------- Scroll reveal ---------- */
+/* script.js tags elements with data-reveal and flips is-visible on when they
+   scroll into view — this is just the before/after state */
+[data-reveal]{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+[data-reveal].is-visible{ opacity:1; transform:translateY(0); }
+
+/* ---------- Responsive ---------- */
+/* tablet-ish breakpoint: hero stacks, advantages grid stacks, nav becomes a
+   dropdown menu triggered by the hamburger */
+@media (max-width:900px){
+  .hero{ grid-template-columns:1fr; }
+  .hero-visual{ min-height:280px; order:-1; } /* image on top when stacked, feels more natural */
+  .about{ grid-template-columns:1fr; gap:24px; padding-top:80px; }
+  .advantages-grid{ grid-template-columns:1fr; grid-template-rows:auto; }
+  .adv-card--tall{ grid-column:1; grid-row:auto; min-height:220px; }
+  .nav-links{
+    display:none;
+    position:absolute; top:100%; left:0; right:0;
+    flex-direction:column; gap:0;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius-md);
+    margin:8px 24px 0;
+    padding:8px;
+  }
+  .nav-links.is-open{ display:flex; }
+  .nav-links a{ padding:12px 14px; }
+  .nav-toggle{ display:block; margin-left:auto; }
+}
+/* small phones — drop everything to a single column, form stacks vertically */
+@media (max-width:520px){
+  .hero-copy{ padding:32px 22px 26px; }
+  .hero-stats{ grid-template-columns:1fr; }
+  .cta-card{ padding:36px 22px; }
+  .cta-form{ flex-direction:column; }
+}
